@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunflower Learning House — Preschool Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #FFD448;
+      --blue: #5BB8F5;
+      --green: #5CB85C;
+      --white: #FAFAF7;
+      --charcoal: #2D2D2D;
+      --yellow-pastel: #FFF3C4;
+      --blue-pastel: #D6EEFF;
+      --green-pastel: #D4EDDA;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito Sans', sans-serif; font-weight: 400; color: var(--charcoal); background: var(--white); overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Nunito', sans-serif; font-weight: 800; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--white);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--charcoal); }
+    .nav-wordmark { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 19px; }
+    .nav-links { display: none; list-style: none; gap: 28px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--charcoal); font-weight: 600; font-size: 15px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .btn-tour { background: var(--yellow); color: var(--charcoal); padding: 9px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; transition: opacity 0.2s; border: none; cursor: pointer; font-family: 'Nunito Sans', sans-serif; }
+    .btn-tour:hover { opacity: 0.82; }
+    .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 3px; background: var(--charcoal); border-radius: 3px; transition: all 0.3s; }
+    .mobile-overlay {
+      display: none; position: fixed; inset: 0; background: var(--charcoal);
+      z-index: 200; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    }
+    .mobile-overlay.open { display: flex; }
+    .mobile-overlay a {
+      color: var(--white); font-family: 'Nunito', sans-serif; font-size: 34px;
+      text-decoration: none; opacity: 0; transform: translateX(-24px); transition: opacity 0.3s, transform 0.3s;
+    }
+    .mobile-overlay.open a { opacity: 1; transform: translateX(0); }
+    .mobile-overlay.open a:nth-child(2) { transition-delay: 0.05s; }
+    .mobile-overlay.open a:nth-child(3) { transition-delay: 0.10s; }
+    .mobile-overlay.open a:nth-child(4) { transition-delay: 0.15s; }
+    .mobile-overlay.open a:nth-child(5) { transition-delay: 0.20s; }
+    .mobile-overlay.open a:nth-child(6) { transition-delay: 0.25s; }
+    .mob-close { position: absolute; top: 20px; right: 24px; background: none; border: none; color: var(--white); font-size: 30px; cursor: pointer; }
+    .wave { font-size: 36px; display: inline-block; animation: wave 1.4s infinite; }
+    @keyframes wave { 0%,100%{transform:rotate(0)} 25%{transform:rotate(18deg)} 75%{transform:rotate(-10deg)} }
+    @media(min-width:768px){ .nav-links{display:flex;} .hamburger{display:none;} }
+
+    /* ── HERO ── */
+    .hero { background: var(--yellow); padding: 80px 24px 120px; position: relative; overflow: hidden; }
+    .hero-content { max-width: 620px; position: relative; z-index: 2; }
+    .hero h1 { font-size: 40px; line-height: 1.08; color: var(--charcoal); margin-bottom: 18px; }
+    .hero p { font-size: 18px; color: var(--charcoal); margin-bottom: 32px; font-weight: 600; opacity: 0.72; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn-filled { background: var(--blue); color: var(--white); padding: 13px 26px; border-radius: 32px; text-decoration: none; font-weight: 600; font-size: 15px; transition: opacity 0.2s; border: none; cursor: pointer; font-family: 'Nunito Sans', sans-serif; }
+    .btn-filled:hover { opacity: 0.84; }
+    .btn-outline { background: transparent; color: var(--charcoal); padding: 13px 26px; border-radius: 32px; text-decoration: none; font-weight: 600; font-size: 15px; border: 2px solid var(--charcoal); transition: background 0.2s, color 0.2s; cursor: pointer; font-family: 'Nunito Sans', sans-serif; }
+    .btn-outline:hover { background: var(--charcoal); color: var(--white); }
+    /* circles */
+    .hero-deco { position: absolute; bottom: -50px; right: -70px; width: 340px; height: 340px; z-index: 1; }
+    .hc { position: absolute; border-radius: 50%; opacity: 0.38; }
+    .hc1 { width: 210px; height: 210px; background: var(--blue); bottom: 60px; right: 110px; }
+    .hc2 { width: 170px; height: 170px; background: var(--green); bottom: 10px; right: 20px; }
+    .hc3 { width: 120px; height: 120px; background: #fff; bottom: 130px; right: 20px; opacity: 0.25; }
+    .hc4 { width: 80px; height: 80px; background: var(--charcoal); bottom: 170px; right: 165px; opacity: 0.08; }
+    /* stars */
+    .star { position: absolute; background: var(--charcoal); opacity: 0.07; clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+    .s1 { width: 38px; height: 38px; top: 18px; left: 28%; }
+    .s2 { width: 22px; height: 22px; top: 55px; right: 210px; }
+    .s3 { width: 30px; height: 30px; bottom: 90px; left: 48%; }
+    .s4 { width: 18px; height: 18px; top: 42%; left: 68%; }
+    @media(min-width:768px){ .hero h1{font-size:72px;} .hero{padding:100px 80px 150px;} }
+
+    /* ── SHARED ── */
+    .section-head { font-size: 30px; text-align: center; margin-bottom: 44px; color: var(--charcoal); }
+    @media(min-width:768px){ .section-head{font-size:40px;} }
+
+    /* ── PROGRAMS ── */
+    .programs { padding: 80px 24px; background: var(--white); }
+    .prog-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 1080px; margin: 0 auto; }
+    @media(min-width:600px){ .prog-grid{grid-template-columns:1fr 1fr;} }
+    @media(min-width:900px){ .prog-grid{grid-template-columns:1fr 1fr 1fr;} }
+    .prog-card { border-radius: 20px; overflow: hidden; transition: transform 0.2s ease; cursor: default; }
+    .prog-card:hover { transform: scale(1.02); }
+    .prog-card[data-c="yellow"] { border: 3px solid var(--yellow); }
+    .prog-card[data-c="blue"]   { border: 3px solid var(--blue); }
+    .prog-card[data-c="green"]  { border: 3px solid var(--green); }
+    .card-strip { height: 60px; }
+    .prog-card[data-c="yellow"] .card-strip { background: var(--yellow); }
+    .prog-card[data-c="blue"]   .card-strip { background: var(--blue); }
+    .prog-card[data-c="green"]  .card-strip { background: var(--green); }
+    .card-body { padding: 18px 22px 24px; background: var(--white); }
+    .age-badge { display: inline-block; padding: 3px 12px; border-radius: 32px; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+    .prog-card[data-c="yellow"] .age-badge { background: var(--yellow-pastel); color: #9a7000; }
+    .prog-card[data-c="blue"]   .age-badge { background: var(--blue-pastel); color: #1565a0; }
+    .prog-card[data-c="green"]  .age-badge { background: var(--green-pastel); color: #2a6b2a; }
+    .card-body h3 { font-size: 20px; margin-bottom: 14px; }
+    .card-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+    .card-bullets li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; line-height: 1.45; }
+    .card-bullets li svg { flex-shrink: 0; margin-top: 1px; }
+    .card-link { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; font-size: 14px; text-decoration: none; transition: gap 0.2s; }
+    .prog-card[data-c="yellow"] .card-link { color: #9a7000; }
+    .prog-card[data-c="blue"]   .card-link { color: #1565a0; }
+    .prog-card[data-c="green"]  .card-link { color: #2a6b2a; }
+    .card-link:hover { gap: 10px; }
+
+    /* ── WHY SUNFLOWER ── */
+    .why { padding: 80px 24px; background: #EDF5FF; }
+    .why-inner { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 52px; }
+    .feat-row { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+    @media(min-width:640px){
+      .feat-row { flex-direction: row; text-align: left; align-items: flex-start; }
+      .feat-row.rev { flex-direction: row-reverse; text-align: right; }
+      .feat-row.rev .feat-text p { margin-left: auto; }
+    }
+    .feat-icon { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .feat-icon.y { background: var(--yellow-pastel); }
+    .feat-icon.b { background: var(--blue-pastel); }
+    .feat-icon.g { background: var(--green-pastel); }
+    .feat-icon.p { background: #fce4ec; }
+    .feat-text h3 { font-size: 21px; margin-bottom: 7px; }
+    .feat-text p { font-size: 15px; line-height: 1.65; opacity: 0.72; max-width: 460px; }
+
+    /* ── TIMELINE ── */
+    .timeline { padding: 80px 24px; background: var(--white); }
+    .tl-inner { max-width: 680px; margin: 0 auto; position: relative; }
+    .tl-line {
+      position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+      background: repeating-linear-gradient(to bottom, var(--charcoal) 0,var(--charcoal) 6px,transparent 6px,transparent 14px);
+      opacity: 0.18; transform: translateX(-50%);
+    }
+    .tl-event { display: flex; margin-bottom: 44px; opacity: 0; transform: translateY(18px); transition: opacity 0.5s, transform 0.5s; }
+    .tl-event.vis { opacity: 1; transform: translateY(0); }
+    @media(min-width:640px){
+      .tl-event:nth-child(even) { flex-direction: row-reverse; }
+      .tl-event:nth-child(even) .ev-content { text-align: right; }
+    }
+    @media(max-width:639px){ .tl-line{left:29px;} .tl-event{flex-direction:row!important;} .ev-content{text-align:left!important;} }
+    .ev-node { flex-shrink: 0; width: 58px; height: 58px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Nunito', sans-serif; font-size: 12px; position: relative; z-index: 2; }
+    .ev-node span { font-size: 13px; font-weight: 800; }
+    .tl-event:nth-child(1) .ev-node { background: var(--yellow); }
+    .tl-event:nth-child(2) .ev-node { background: var(--blue); color: #fff; }
+    .tl-event:nth-child(3) .ev-node { background: var(--green); color: #fff; }
+    .tl-event:nth-child(4) .ev-node { background: var(--yellow); }
+    .tl-event:nth-child(5) .ev-node { background: var(--blue-pastel); }
+    .tl-event:nth-child(6) .ev-node { background: var(--green); color: #fff; }
+    .ev-content { padding: 0 18px; flex: 1; padding-top: 12px; }
+    .ev-content h4 { font-size: 16px; margin-bottom: 3px; }
+    .ev-content p { font-size: 13px; opacity: 0.62; }
+
+    /* ── TEAM ── */
+    .team { padding: 80px 24px; background: #FFF8E7; }
+    .team-grid { display: grid; grid-template-columns: 1fr; gap: 22px; max-width: 880px; margin: 0 auto; }
+    @media(min-width:600px){ .team-grid{grid-template-columns:1fr 1fr 1fr;} }
+    .team-card { background: var(--white); border-radius: 20px; padding: 26px 22px; text-align: center; border: 2px solid transparent; transition: border-color 0.2s; }
+    .team-card:hover { border-color: var(--yellow); }
+    .avatar { width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Nunito', sans-serif; font-size: 24px; margin: 0 auto 14px; }
+    .yrs-badge { display: inline-block; background: var(--yellow-pastel); color: #9a7000; padding: 3px 12px; border-radius: 32px; font-size: 12px; font-weight: 600; margin: 6px 0; }
+    .team-card h3 { font-size: 17px; margin-bottom: 3px; }
+    .team-role { font-size: 12px; font-weight: 600; opacity: 0.55; margin-bottom: 6px; }
+    .philosophy { font-style: italic; font-size: 13px; opacity: 0.65; line-height: 1.55; margin-top: 10px; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding: 80px 24px; background: var(--blue); }
+    .testimonials .section-head { color: var(--white); }
+    .test-row { display: flex; gap: 18px; max-width: 1080px; margin: 0 auto; overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin; }
+    .test-card { background: var(--white); border-radius: 20px; padding: 26px 22px; min-width: 270px; flex: 1; }
+    .stars { display: flex; gap: 3px; margin-bottom: 13px; }
+    .test-card blockquote { font-style: italic; font-size: 14px; line-height: 1.65; margin-bottom: 14px; opacity: 0.78; }
+    .test-card cite { font-style: normal; font-weight: 600; font-size: 13px; }
+
+    /* ── ENROLL CTA ── */
+    .enroll { background: var(--green); padding: 100px 24px; text-align: center; position: relative; overflow: hidden; }
+    .enroll-content { position: relative; z-index: 2; }
+    .enroll h2 { font-size: 34px; color: var(--white); margin-bottom: 10px; }
+    @media(min-width:768px){ .enroll h2{font-size:48px;} }
+    .enroll p { color: var(--white); font-size: 17px; margin-bottom: 32px; opacity: 0.9; }
+    .enroll-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .btn-white { background: var(--white); color: var(--green); padding: 13px 26px; border-radius: 32px; text-decoration: none; font-weight: 600; font-size: 15px; transition: opacity 0.2s; border: none; cursor: pointer; font-family: 'Nunito Sans', sans-serif; }
+    .btn-white:hover { opacity: 0.88; }
+    .btn-outline-white { background: transparent; color: var(--white); padding: 13px 26px; border-radius: 32px; font-weight: 600; font-size: 15px; border: 2px solid var(--white); transition: background 0.2s, color 0.2s; cursor: pointer; font-family: 'Nunito Sans', sans-serif; }
+    .btn-outline-white:hover { background: var(--white); color: var(--green); }
+    .concentric { position: absolute; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+    .con1 { width: 580px; height: 580px; background: rgba(255,255,255,0.04); }
+    .con2 { width: 400px; height: 400px; background: rgba(255,255,255,0.06); }
+    .con3 { width: 220px; height: 220px; background: rgba(255,255,255,0.08); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--charcoal); padding: 60px 24px 28px; color: var(--white); }
+    .foot-grid { display: grid; grid-template-columns: 1fr; gap: 36px; max-width: 1080px; margin: 0 auto 44px; }
+    @media(min-width:768px){ .foot-grid{grid-template-columns:2fr 1fr 1fr 1.5fr;} }
+    .foot-wordmark { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 20px; color: var(--white); }
+    .foot-tagline { font-size: 13px; opacity: 0.58; margin-top: 7px; line-height: 1.55; }
+    .foot-addr { font-size: 13px; opacity: 0.65; line-height: 1.9; margin-top: 14px; font-style: normal; }
+    .social-row { display: flex; gap: 10px; margin-top: 14px; }
+    .soc-icon { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: background 0.2s; cursor: pointer; }
+    .soc-icon:hover { background: rgba(255,255,255,0.2); }
+    footer h4 { font-size: 15px; margin-bottom: 14px; color: var(--yellow); }
+    .foot-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .foot-links a { color: var(--white); text-decoration: none; font-size: 13px; opacity: 0.65; transition: opacity 0.2s; }
+    .foot-links a:hover { opacity: 1; }
+    .nl-form { display: flex; gap: 7px; margin-top: 7px; }
+    .nl-input { flex: 1; padding: 9px 14px; border-radius: 32px; border: none; background: rgba(255,255,255,0.1); color: var(--white); font-family: 'Nunito Sans', sans-serif; font-size: 13px; outline: none; }
+    .nl-input::placeholder { opacity: 0.45; }
+    .nl-input:focus { background: rgba(255,255,255,0.15); }
+    .nl-btn { background: var(--yellow); color: var(--charcoal); border: none; border-radius: 32px; padding: 9px 16px; font-family: 'Nunito Sans', sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; transition: opacity 0.2s; }
+    .nl-btn:hover { opacity: 0.84; }
+    .foot-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; max-width: 1080px; margin: 0 auto; }
+    .foot-bottom p { font-size: 12px; opacity: 0.45; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge { border: 1px solid rgba(255,255,255,0.22); border-radius: 7px; padding: 3px 10px; font-size: 10px; font-weight: 600; opacity: 0.55; letter-spacing: 0.4px; }
+
+    /* ── MODAL ── */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 300; align-items: center; justify-content: center; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--white); border-radius: 24px; padding: 32px; width: 100%; max-width: 500px; position: relative; }
+    .modal-x { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 22px; cursor: pointer; opacity: 0.45; line-height: 1; color: var(--charcoal); }
+    .modal-x:hover { opacity: 0.9; }
+    .prog-bar { height: 5px; background: #e4e4e4; border-radius: 3px; margin-bottom: 26px; overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--blue); border-radius: 3px; transition: width 0.4s ease; }
+    .step-ind { font-size: 12px; opacity: 0.48; margin-bottom: 6px; }
+    .step-title { font-size: 22px; margin-bottom: 18px; }
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+    .f-field { margin-bottom: 14px; }
+    .f-field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; opacity: 0.65; }
+    .f-field input, .f-field select { width: 100%; padding: 11px 14px; border: 2px solid #e4e4e4; border-radius: 12px; font-family: 'Nunito Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s; background: #fff; }
+    .f-field input:focus, .f-field select:focus { border-color: var(--blue); }
+    .f-actions { display: flex; gap: 10px; margin-top: 22px; }
+    .btn-back { background: none; border: 2px solid #e4e4e4; border-radius: 32px; padding: 11px 20px; font-family: 'Nunito Sans', sans-serif; font-weight: 600; cursor: pointer; transition: border-color 0.2s; font-size: 14px; }
+    .btn-back:hover { border-color: var(--charcoal); }
+    .btn-next { background: var(--blue); color: var(--white); border: none; border-radius: 32px; padding: 11px 24px; font-family: 'Nunito Sans', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; transition: opacity 0.2s; flex: 1; }
+    .btn-next:hover { opacity: 0.84; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+      <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(0 20 20)"/>
+      <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(45 20 20)"/>
+      <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(90 20 20)"/>
+      <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(135 20 20)"/>
+      <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(180 20 20)"/>
+      <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(225 20 20)"/>
+      <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(270 20 20)"/>
+      <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(315 20 20)"/>
+      <circle cx="20" cy="20" r="9" fill="#7B3F00"/>
+      <circle cx="20" cy="20" r="6" fill="#5D2E0C"/>
+    </svg>
+    <span class="nav-wordmark">Sunflower</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#enroll">Enroll</a></li>
+    <li><button class="btn-tour" onclick="openModal()">Book a tour</button></li>
+  </ul>
+  <button class="hamburger" onclick="openMob()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-overlay" id="mobNav">
+  <button class="mob-close" onclick="closeMob()">✕</button>
+  <span class="wave">👋</span>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#programs" onclick="closeMob()">Programs</a>
+  <a href="#team" onclick="closeMob()">Team</a>
+  <a href="#enroll" onclick="closeMob()">Enroll</a>
+  <a href="#" onclick="closeMob();openModal();" style="color:var(--yellow)">Book a tour →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-content">
+    <h1>Where little minds bloom.</h1>
+    <p>A nurturing preschool for ages 2–5 in Maplewood City.</p>
+    <div class="hero-btns">
+      <button class="btn-filled" onclick="openModal()">Enroll now</button>
+      <button class="btn-outline" onclick="openModal()">Take a tour</button>
+    </div>
+  </div>
+  <div class="hero-deco" aria-hidden="true">
+    <div class="hc hc1"></div>
+    <div class="hc hc2"></div>
+    <div class="hc hc3"></div>
+    <div class="hc hc4"></div>
+  </div>
+  <div class="star s1" aria-hidden="true"></div>
+  <div class="star s2" aria-hidden="true"></div>
+  <div class="star s3" aria-hidden="true"></div>
+  <div class="star s4" aria-hidden="true"></div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <h2 class="section-head">Programs designed for every stage</h2>
+  <div class="prog-grid">
+
+    <div class="prog-card" data-c="yellow">
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <span class="age-badge">Ages 2–3</span>
+        <h3>Seedlings</h3>
+        <ul class="card-bullets">
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#FFD448"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#2D2D2D" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Sensory exploration &amp; discovery play</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#FFD448"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#2D2D2D" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Language &amp; early literacy foundations</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#FFD448"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#2D2D2D" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Social-emotional skill building</li>
+        </ul>
+        <a href="#" class="card-link">Learn more <svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="prog-card" data-c="blue">
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <span class="age-badge">Ages 3–4</span>
+        <h3>Sprouts</h3>
+        <ul class="card-bullets">
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#5BB8F5"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> STEM exploration through hands-on projects</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#5BB8F5"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Creative arts: music, movement &amp; painting</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#5BB8F5"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Collaborative group activities &amp; sharing</li>
+        </ul>
+        <a href="#" class="card-link">Learn more <svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="prog-card" data-c="green">
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <span class="age-badge">Ages 4–5</span>
+        <h3>Bloomers</h3>
+        <ul class="card-bullets">
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#5CB85C"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Kindergarten-readiness literacy &amp; numeracy</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#5CB85C"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Critical thinking &amp; problem-solving games</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#5CB85C"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Independent leadership opportunities</li>
+        </ul>
+        <a href="#" class="card-link">Learn more <svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY SUNFLOWER -->
+<section class="why">
+  <h2 class="section-head">Why Sunflower?</h2>
+  <div class="why-inner">
+
+    <div class="feat-row">
+      <div class="feat-icon y">
+        <svg width="40" height="36" viewBox="0 0 40 36">
+          <circle cx="10" cy="14" r="7" fill="#FFD448"/>
+          <circle cx="10" cy="14" r="4" fill="#FFF3C4"/>
+          <circle cx="30" cy="14" r="7" fill="#FFD448"/>
+          <circle cx="30" cy="14" r="4" fill="#FFF3C4"/>
+          <circle cx="20" cy="11" r="8" fill="#e6b800" opacity="0.7"/>
+          <circle cx="20" cy="11" r="5" fill="#FFF3C4"/>
+        </svg>
+      </div>
+      <div class="feat-text">
+        <h3>Small class sizes</h3>
+        <p>Every child deserves personal attention. Our classes are capped at 10 children, ensuring your little one gets the care and focus they need to truly thrive every single day.</p>
+      </div>
+    </div>
+
+    <div class="feat-row rev">
+      <div class="feat-icon b">
+        <svg width="40" height="36" viewBox="0 0 40 36">
+          <rect x="5" y="20" width="12" height="10" rx="3" fill="#5BB8F5"/>
+          <rect x="22" y="20" width="12" height="10" rx="3" fill="#5BB8F5" opacity="0.65"/>
+          <rect x="13" y="8" width="14" height="10" rx="3" fill="#5BB8F5" opacity="0.85"/>
+        </svg>
+      </div>
+      <div class="feat-text">
+        <h3>Play-based curriculum</h3>
+        <p>Research shows children learn best through play. We weave foundational skills into joyful, creative activities — so kids build knowledge while having the time of their lives.</p>
+      </div>
+    </div>
+
+    <div class="feat-row">
+      <div class="feat-icon g">
+        <svg width="36" height="38" viewBox="0 0 36 38">
+          <rect x="5" y="4" width="26" height="18" rx="4" fill="#5CB85C"/>
+          <rect x="9" y="9" width="18" height="2.5" rx="1.2" fill="#fff" opacity="0.85"/>
+          <rect x="9" y="14" width="12" height="2" rx="1" fill="#fff" opacity="0.6"/>
+          <path d="M14 22v6" stroke="#5CB85C" stroke-width="3" stroke-linecap="round"/>
+          <path d="M22 22v6" stroke="#5CB85C" stroke-width="3" stroke-linecap="round"/>
+          <path d="M11 28h14" stroke="#5CB85C" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="18" cy="33" r="4" fill="#5CB85C" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="feat-text">
+        <h3>Certified educators</h3>
+        <p>All our teachers hold early childhood education degrees and stay current with ongoing professional development. You can trust your child is learning from truly qualified, passionate professionals.</p>
+      </div>
+    </div>
+
+    <div class="feat-row rev">
+      <div class="feat-icon p">
+        <svg width="38" height="38" viewBox="0 0 38 38">
+          <path d="M13 6v9c0 2 2 3.5 3.5 3.5V30" stroke="#c2185b" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M10 6v6M13 6v6M16 6v6" stroke="#c2185b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M23 32 C22 24 30 19 27 10 C25 18 20 21 20 28 Z" fill="#5CB85C"/>
+          <path d="M23 32 C23 24 29 19 31 12" stroke="#5CB85C" stroke-width="1" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="feat-text">
+        <h3>Healthy daily meals</h3>
+        <p>Fresh, nutritionist-designed meals and snacks every day. Our nut-free kitchen accommodates dietary needs so every child eats well and arrives home full of energy to share their adventures.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline">
+  <h2 class="section-head">A day at Sunflower</h2>
+  <div class="tl-inner">
+    <div class="tl-line" aria-hidden="true"></div>
+
+    <div class="tl-event">
+      <div class="ev-node"><span>8:00</span><small>AM</small></div>
+      <div class="ev-content"><h4>Arrival &amp; Greeting</h4><p>Warm welcome from educators, free play to ease in gently.</p></div>
+    </div>
+    <div class="tl-event">
+      <div class="ev-node"><span>9:00</span><small>AM</small></div>
+      <div class="ev-content"><h4>Circle Time</h4><p>Songs, stories, sharing, and calendar — the heart of our morning.</p></div>
+    </div>
+    <div class="tl-event">
+      <div class="ev-node"><span>10:00</span><small>AM</small></div>
+      <div class="ev-content"><h4>Learning Play</h4><p>Activity centers, arts &amp; crafts, and guided STEM exploration.</p></div>
+    </div>
+    <div class="tl-event">
+      <div class="ev-node"><span>12:00</span><small>PM</small></div>
+      <div class="ev-content"><h4>Lunch Together</h4><p>Fresh, balanced meals eaten together — building table manners too.</p></div>
+    </div>
+    <div class="tl-event">
+      <div class="ev-node"><span>1:00</span><small>PM</small></div>
+      <div class="ev-content"><h4>Rest &amp; Quiet Time</h4><p>Nap or quiet reading, giving growing bodies time to recharge.</p></div>
+    </div>
+    <div class="tl-event">
+      <div class="ev-node"><span>2:30</span><small>PM</small></div>
+      <div class="ev-content"><h4>Outdoor Play</h4><p>Garden games, sandbox fun, and big-body movement in fresh air.</p></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <h2 class="section-head">Meet our teachers</h2>
+  <div class="team-grid">
+
+    <div class="team-card">
+      <div class="avatar" style="background:var(--yellow-pastel)">MS</div>
+      <h3>Ms. Sarah</h3>
+      <div class="team-role">Lead Educator — Seedlings</div>
+      <span class="yrs-badge">8 years experience</span>
+      <p class="philosophy">"Every child carries a spark — my job is to help it shine brightly."</p>
+    </div>
+
+    <div class="team-card">
+      <div class="avatar" style="background:var(--blue-pastel)">MJ</div>
+      <h3>Mr. James</h3>
+      <div class="team-role">Lead Educator — Sprouts</div>
+      <span class="yrs-badge">5 years experience</span>
+      <p class="philosophy">"I believe curiosity is the greatest tool a child can ever have."</p>
+    </div>
+
+    <div class="team-card">
+      <div class="avatar" style="background:var(--green-pastel)">ML</div>
+      <h3>Ms. Lin</h3>
+      <div class="team-role">Lead Educator — Bloomers</div>
+      <span class="yrs-badge">11 years experience</span>
+      <p class="philosophy">"Confidence begins when a child knows they are truly heard."</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <h2 class="section-head">What parents say</h2>
+  <div class="test-row">
+
+    <div class="test-card">
+      <div class="stars">
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+      </div>
+      <blockquote>"Sunflower completely transformed our daughter's confidence. She comes home singing new songs every day. The teachers here are genuinely remarkable."</blockquote>
+      <cite>— Jessica M., parent of Lily, age 3</cite>
+    </div>
+
+    <div class="test-card">
+      <div class="stars">
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+      </div>
+      <blockquote>"From day one the staff made us feel like family. My son now asks to go to school on weekends — that tells you everything you need to know."</blockquote>
+      <cite>— David &amp; Priya K., parents of Noah, age 4</cite>
+    </div>
+
+    <div class="test-card">
+      <div class="stars">
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+        <svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 1l2.2 6.7H18l-5.6 4.1 2.1 6.5L9 14l-5.5 4.3 2.1-6.5L0 7.7h6.8z" fill="#FFD448"/></svg>
+      </div>
+      <blockquote>"The nutritious lunches, the caring educators, the beautiful environment — Sunflower delivers on every promise. Zoe will be so ready for kindergarten."</blockquote>
+      <cite>— Amara T., parent of Zoe, age 5</cite>
+    </div>
+
+  </div>
+</section>
+
+<!-- ENROLL CTA -->
+<section class="enroll" id="enroll">
+  <div class="concentric con1" aria-hidden="true"></div>
+  <div class="concentric con2" aria-hidden="true"></div>
+  <div class="concentric con3" aria-hidden="true"></div>
+  <div class="enroll-content">
+    <h2>Ready to join our family?</h2>
+    <p>Applications open for 2025–2026. Spots fill fast!</p>
+    <div class="enroll-btns">
+      <button class="btn-white" onclick="openModal()">Apply now</button>
+      <button class="btn-outline-white">Ask a question</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+
+    <div>
+      <div class="nav-logo" style="margin-bottom:6px">
+        <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+          <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(0 20 20)"/>
+          <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(45 20 20)"/>
+          <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(90 20 20)"/>
+          <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(135 20 20)"/>
+          <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(180 20 20)"/>
+          <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(225 20 20)"/>
+          <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(270 20 20)"/>
+          <ellipse cx="20" cy="8" rx="5" ry="8" fill="#FFD448" transform="rotate(315 20 20)"/>
+          <circle cx="20" cy="20" r="9" fill="#7B3F00"/>
+          <circle cx="20" cy="20" r="6" fill="#5D2E0C"/>
+        </svg>
+        <span class="foot-wordmark">Sunflower Learning House</span>
+      </div>
+      <p class="foot-tagline">A nurturing preschool for ages 2–5 in Maplewood City, where curiosity and kindness grow together.</p>
+      <address class="foot-addr">
+        123 Blossom Lane, Maplewood City, CA 90210<br>
+        (555) 867-5309<br>
+        Mon–Fri: 7:30 AM – 5:30 PM
+      </address>
+      <div class="social-row">
+        <div class="soc-icon" title="Facebook">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8 4.5V3c0-.6.4-1 1-1h1V0H8C6.3 0 5 1.3 5 3v1.5H3V7h2v7h3V7h2l.5-2.5H8z" fill="white" opacity="0.8"/></svg>
+        </div>
+        <div class="soc-icon" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="3" stroke="white" stroke-width="1.4" opacity="0.8"/><circle cx="7" cy="7" r="2.8" stroke="white" stroke-width="1.4" opacity="0.8"/><circle cx="10.5" cy="3.5" r="0.9" fill="white" opacity="0.8"/></svg>
+        </div>
+        <div class="soc-icon" title="YouTube">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="2.5" width="12" height="9" rx="2.5" stroke="white" stroke-width="1.4" opacity="0.8"/><path d="M5.5 4.5l4 2.5-4 2.5V4.5z" fill="white" opacity="0.8"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h4>Explore</h4>
+      <ul class="foot-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Programs</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">A Day Here</a></li>
+        <li><a href="#">Photo Gallery</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Families</h4>
+      <ul class="foot-links">
+        <li><a href="#">Enrollment</a></li>
+        <li><a href="#">Tuition &amp; Fees</a></li>
+        <li><a href="#">Lunch Menu</a></li>
+        <li><a href="#">Family Handbook</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Stay Connected</h4>
+      <p style="font-size:13px;opacity:.6;margin-bottom:10px">Get updates on events, news, and enrollment openings.</p>
+      <form class="nl-form" onsubmit="handleNl(event)">
+        <input type="email" class="nl-input" placeholder="Your email address" required>
+        <button type="submit" class="nl-btn">Join</button>
+      </form>
+    </div>
+
+  </div>
+  <div class="foot-bottom">
+    <p>© 2025 Sunflower Learning House. All rights reserved.</p>
+    <div class="badges">
+      <span class="badge">NAEYC ACCREDITED</span>
+      <span class="badge">STATE LICENSED</span>
+      <span class="badge">CPR CERTIFIED STAFF</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ENROLLMENT MODAL -->
+<div class="modal-bg" id="modalBg" onclick="handleBgClick(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div class="step-ind" id="stepInd">Step 1 of 3</div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:33%"></div></div>
+
+    <div class="form-step active" id="step1">
+      <h2 class="step-title">About your child</h2>
+      <div class="f-field"><label>Child's first name</label><input type="text" placeholder="e.g. Emma"></div>
+      <div class="f-field"><label>Date of birth</label><input type="date"></div>
+      <div class="f-field"><label>Preferred program</label>
+        <select><option value="">Select…</option><option>Seedlings (Ages 2–3)</option><option>Sprouts (Ages 3–4)</option><option>Bloomers (Ages 4–5)</option></select>
+      </div>
+      <div class="f-actions"><button class="btn-next" onclick="goStep(2)">Continue →</button></div>
+    </div>
+
+    <div class="form-step" id="step2">
+      <h2 class="step-title">Your contact info</h2>
+      <div class="f-field"><label>Parent / guardian name</label><input type="text" placeholder="Your full name"></div>
+      <div class="f-field"><label>Email address</label><input type="email" placeholder="you@example.com"></div>
+      <div class="f-field"><label>Phone number</label><input type="tel" placeholder="(555) 000-0000"></div>
+      <div class="f-actions">
+        <button class="btn-back" onclick="goStep(1)">← Back</button>
+        <button class="btn-next" onclick="goStep(3)">Continue →</button>
+      </div>
+    </div>
+
+    <div class="form-step" id="step3">
+      <h2 class="step-title">Almost done!</h2>
+      <div class="f-field"><label>How did you hear about us?</label>
+        <select><option value="">Select one…</option><option>Friend or family</option><option>Google search</option><option>Social media</option><option>Drove by</option><option>Local parenting group</option><option>Other</option></select>
+      </div>
+      <div class="f-field"><label>Notes or questions (optional)</label><input type="text" placeholder="e.g. dietary needs, special considerations"></div>
+      <div class="f-actions">
+        <button class="btn-back" onclick="goStep(2)">← Back</button>
+        <button class="btn-next" onclick="submitForm()" style="background:var(--green)">Submit Application ✓</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Mobile nav
+  function openMob() { document.getElementById('mobNav').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeMob() { document.getElementById('mobNav').classList.remove('open'); document.body.style.overflow=''; }
+
+  // Modal
+  let curStep = 1;
+  function openModal() { document.getElementById('modalBg').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal() { document.getElementById('modalBg').classList.remove('open'); document.body.style.overflow=''; }
+  function handleBgClick(e) { if(e.target===document.getElementById('modalBg')) closeModal(); }
+
+  function goStep(n) {
+    document.getElementById('step'+curStep).classList.remove('active');
+    document.getElementById('step'+n).classList.add('active');
+    curStep = n;
+    document.getElementById('progFill').style.width = (n/3*100)+'%';
+    document.getElementById('stepInd').textContent = 'Step '+n+' of 3';
+  }
+
+  function submitForm() {
+    document.getElementById('modalBox').innerHTML = `
+      <div style="text-align:center;padding:24px 0">
+        <div style="font-size:56px;margin-bottom:14px">🌻</div>
+        <h2 style="font-family:'Nunito',sans-serif;font-size:24px;margin-bottom:10px">Application received!</h2>
+        <p style="font-size:14px;opacity:.68;line-height:1.6">We'll be in touch within 2 business days.<br>We're so excited to meet your family!</p>
+        <button onclick="closeModal()" style="margin-top:24px;background:var(--yellow);border:none;border-radius:32px;padding:12px 28px;font-family:'Nunito Sans',sans-serif;font-weight:600;font-size:15px;cursor:pointer">Close</button>
+      </div>`;
+  }
+
+  // Timeline scroll animation
+  const tlEvents = document.querySelectorAll('.tl-event');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.25 });
+  tlEvents.forEach(el => io.observe(el));
+
+  // Newsletter
+  function handleNl(e) {
+    e.preventDefault();
+    e.target.innerHTML = '<p style="color:var(--yellow);font-weight:600;font-size:13px">Thanks! You\'re on the list 🌻</p>';
+  }
+
+  // Escape key
+  document.addEventListener('keydown', e => {
+    if(e.key==='Escape'){ closeModal(); closeMob(); }
+  });
+</script>
+</body>
+</html>
